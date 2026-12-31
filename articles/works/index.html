@@ -142,7 +142,7 @@ table{width:100%;border-collapse:collapse;margin:28px 0 22px;font-size:17px;line
 <ol class="dem"><li><b>End backyard trapping.</b> No killing cats where people live.</li><li><b>Licensed trappers only.</b> No licence, no trap.</li><li><b>Scan every cat.</b> If they have a family, they go home.</li><li><b>Hold them for seven days.</b> Give their family time to find them.</li><li><b>Count every cat.</b> Publish what happened to them.</li><li><b>Register every cat trap.</b> Our cats go on a register. So should the traps.</li></ol>
 <p class="hit"><b>Until then, not one more dollar of public money to kill a cat.</b></p>
 <p>Rescues can keep trapping strays to desex and help them.</p>
-<button class="btn" type="button" data-sign="stop" data-tool>Sign the petition</button><p class="cnt" data-count="stop" data-live hidden></p>
+<a class="btn" id="stopb" href="#join" data-tool>Opens soon. Tell me when</a><p class="cnt" data-count="stop" data-live hidden></p>
 <details class="off"><summary>The official wording</summary><p>That the House of Representatives pass a law to ban trapping cats to kill them in backyards, license all other cat trappers except rescues, list their traps on a public register, require every trapped cat to be scanned, held seven days and publicly reported, and stop public funding for killing cats until that law is in force.</p></details>
 <p class="note">Signing opens soon. Sources: Trap.NZ public dataset, 4 October 2026, counted by the Felis Foundation. <a href="https://blog.doc.govt.nz/2025/12/10/what-you-need-to-know-now-feral-cats-are-on-the-predator-free-2050-list/">Department of Conservation, 10 December 2025</a>, and its response OIAD-9826, 5 November 2026. DOC briefing 25-B-0436, October 2025 (paragraphs 30 and 43), released under the Official Information Act. National Cat Management Group report, 2025 (pages 9 and 33).</p></article>
 <article class="card" id="p-yard"><h2>End backyard cat trapping</h2><p><b>To:</b> councillors nationwide</p>
@@ -393,6 +393,8 @@ const SIGN={yard:{title:'End backyard cat trapping',count:''},scan:{title:'Scan 
 const sendForm=(what,name,town,email)=>{const b=new URLSearchParams();what.forEach(w=>b.append(FORM.what,FORM.ticks[w]));b.append(FORM.name,name);if(town)b.append(FORM.town,town);if(email)b.append(FORM.email,email);return fetch(FORM.post,{method:'POST',mode:'no-cors',body:b})};
 /* The petition's link on Parliament's website, once it is open. */
 const PETITION_URL='';
+/* Until then the petition button goes to the email sign-up. Add the link above and it turns back into "Sign the petition". */
+if(PETITION_URL){const b=document.createElement('button');b.className='btn';b.type='button';b.dataset.sign='stop';b.dataset.tool='';b.textContent='Sign the petition';document.getElementById('stopb').replaceWith(b)}
 /* ---------- EDIT DATES HERE. Past dates drop off by themselves. ----------
    at: exact time (+13:00 in summer, +12:00 in winter). No exact date? Use when + until. */
 const DATES=[

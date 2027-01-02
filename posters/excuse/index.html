@@ -506,7 +506,7 @@ const REGIONS=[
  ['Southland','Environment Southland','https://www.es.govt.nz/','Gore, Invercargill, Southland District']];
 $('regs').innerHTML=REGIONS.map(r=>`<li><h2>${r[0]}</h2><div><a href="${r[2]}">${r[1]}</a><p>${r[3]===UNI?UNI:'<b>City and district councils:</b> '+r[3]}</p></div></li>`).join('');
 /* ---------- POSTERS. words: one line each; put * in front of a line to give it the hot colour. ---------- */
-const INKS={yellow:['#ffbf00','#14110f','#c4000f'],black:['#14110f','#f4f1ea','#dcff1a'],burnt:['#b83c0a','#f4f1ea','#ffcf5c'],cream:['#f4f1ea','#14110f','#b83c0a'],acid:['#dcff1a','#14110f','#14110f'],red:['#c4000f','#fff','#ffbf00']};
+const INKS={sage:['#b9cbb0','#14110f','#8f0009'],yellow:['#ffbf00','#14110f','#c4000f'],black:['#14110f','#f4f1ea','#dcff1a'],burnt:['#b83c0a','#f4f1ea','#ffcf5c'],cream:['#f4f1ea','#14110f','#b83c0a'],acid:['#dcff1a','#14110f','#14110f'],red:['#c4000f','#fff','#ffbf00']};
 const wide=w=>[...w].reduce((n,c)=>n+(/[I1.,!’]/.test(c)?.47:/[MW]/.test(c)?1.1:c===' '?.3:.86),0);
 const poster=p=>{const L=p.words.map(w=>w.replace('*','').toUpperCase()),z=Math.min(p.max||24,82/Math.max(...L.map(wide)),(p.room||84)/L.length/.94),[g,t,h]=INKS[p.ink];
  return `<a href="${p.url}"><span class="po"><span class="pi" style="--g:${g};--t:${t};--h:${h}"><small>${p.top}</small><span class="mid"><strong data-max="${p.max||24}"${p.live?' data-live':''} style="font-size:${z.toFixed(2)}cqw">${p.words.map(w=>`<span${w[0]==='*'?' class="h"':''}>${w.replace('*','')}</span>`).join('')}</strong>${p.sub?`<em>${p.sub}</em>`:''}</span><i${p.live?' data-live':''}>${p.foot||'&nbsp;'}</i>${p.cr?'<span class="cr" data-live>felisfoundation.org</span>':''}</span></span><span class="cap"><b>${p.title}</b>${p.note}</span></a>`};
@@ -624,7 +624,7 @@ const STORIES=[
   'Milo is on three legs now. He is back on the blood donor list, saving other cats, and back to playing with his best friend, the dog.',
   'Milo saves lives. Someone nearly took his.',
   '<i>This story is based on Milo’s clinical summary and his family’s account. We have left their name out at their request. If you know who did this, call Police on 105 or the SPCA. You can stay anonymous through Crime Stoppers on 0800 555 111.</i>']},
- {id:'rats',ink:'yellow',top:'Raglan, 2013',words:['The cats','vanished.','*Then came','*the rats.'],date:'December 2026',title:'The cats vanished. Then the rats came for the nests.',
+ {id:'rats',ink:'sage',top:'Raglan, 2013',words:['The cats','vanished.','*Then came','*the rats.'],date:'December 2026',title:'The cats vanished. Then the rats came for the nests.',
   intro:'A trapper said the proof was out there, but you had to really search for it. So we did.',
   body:['It started with a comment on Facebook.',
   'It came from a trapper who has two cats of her own. She wrote that Raglan had got rid of its feral cats and looked forward to a bumper spring of chicks.',
